@@ -1,0 +1,6 @@
+{
+  "name": "Website Accessibility Checker — RBU-HK-24",
+  "description": "Automated WCAG 2.1 accessibility analyzer that detects missing alt text, low color contrast, missing form labels, and heading structure issues with actionable HTML fixes and before-and-after scoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
