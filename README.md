@@ -3,7 +3,7 @@
 
 ---
 
-## 1. Why Was This Project Made? (In Simple Words)
+## 1. Why Was This Project Made?
 
 Imagine trying to use a website when you cannot see the screen, or when your hands cannot use a mouse, or when light-gray text is placed on a white background in bright sunlight.
 
