@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}WCAG 2.2 coverage - AccessCheck{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Coverage</p>
+  <h1>What a score can and cannot tell you</h1>
+  <p class="lede">
+    Every level A and AA success criterion in WCAG 2.2, with the ones this checker measures
+    itself, the ones where it finds the common failures but a person still has to judge, and the
+    ones that always need a human. A score of 100 means "no automated finding" - this page is the
+    list behind that sentence.
+  </p>
+</section>
+
+<section class="card" aria-labelledby="coverage-summary-title">
+  <h2 id="coverage-summary-title">WCAG 2.2 at a glance</h2>
+  <ul class="coverage-counts">
+    <li><strong>{{ coverage.counts.auto }}</strong><span class="chip status-auto">Automated</span></li>
+    <li><strong>{{ coverage.counts.partial }}</strong><span class="chip status-partial">Partial</span></li>
+    <li><strong>{{ coverage.counts.manual }}</strong><span class="chip status-manual">Manual only</span></li>
+  </ul>
+  <p class="muted small">
+    {{ coverage.total }} criteria in total - {{ coverage.levels.A }} at level A and
+    {{ coverage.levels.AA }} at level AA. <strong>Automated</strong> means the checker covers the
+    criterion within its declared scope. <strong>Partial</strong> means it catches the usual
+    machine-detectable failures and the rest still needs a person. <strong>Manual only</strong>
+    means no automated check is attempted; the row names the test that covers it.
+  </p>
+</section>
+
+{% for principle in coverage.principles %}
+<section class="card" id="{{ principle.key }}" aria-labelledby="{{ principle.key }}-title">
+  <h2 id="{{ principle.key }}-title">{{ principle.label }}</h2>
+  <p class="muted small">{{ principle.intro }}</p>
+  <ul class="coverage-list">
+    {% for criterion in principle.criteria %}
+    <li class="coverage-item">
+      <div class="coverage-head">
+        <span class="criterion"><span class="criterion-id">{{ criterion.id }}</span>{{ criterion.name }}</span>
+        <span class="chip level-chip">Level {{ criterion.level }}</span>
+        <span class="chip status-{{ criterion.status }} status-chip">{{ criterion.status_label }}</span>
+      </div>
+      <p class="coverage-line"><strong>AccessCheck:</strong> {{ criterion.covered_by }}</p>
+      <p class="coverage-line"><strong>Manual test:</strong> {{ criterion.manual_test }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section class="card">
+  <h2>How to use this page</h2>
+  <p class="muted small">
+    Run a scan, fix what the report lists, then come back here: everything marked "manual only"
+    and every "manual test" line still needs doing before the page can be called accessible.
+    The report repeats this in its limits section, which is where the link to this page lives.
+  </p>
+  <p><a class="btn btn-ghost" href="{{ url_for('index') }}">Scan a page</a></p>
+</section>
+{% endblock %}
