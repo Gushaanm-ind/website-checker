@@ -11,3 +11,6 @@ static/vendor/axe.min.js
 
 # Files saved by the browser when testing the download button
 accesscheck-fixed*.html
+
+# personal notes
+GUIDE.md
