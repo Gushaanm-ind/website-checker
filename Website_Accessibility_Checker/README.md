@@ -15,9 +15,6 @@ Built by **Gushaan Mittal**.
 > TypeScript page in the top folder. The run steps for both parts are in the
 > repository root `README.md`.
 
-> New to the project? Read **[GUIDE.md](GUIDE.md)** - why it exists, who it is for, how to use it,
-> how the score works, the logic behind every check, and the design decisions.
-
 ## Run it
 
 ```bash
@@ -95,7 +92,6 @@ tests/                  plain scripts, no pytest needed:
                           .venv/bin/python tests/test_download_fix.py
 
 README.md               this file: setup, challenge items, score formula, limits, demo script
-GUIDE.md                the long version: why it exists, who it is for, the logic of every check
 ```
 
 Not source - safe to ignore, and safe to delete (all of it is in `.gitignore`):
